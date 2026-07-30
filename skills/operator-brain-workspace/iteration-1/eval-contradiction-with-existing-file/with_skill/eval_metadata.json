@@ -1,0 +1,11 @@
+{
+  "eval_id": 2,
+  "eval_name": "contradiction-with-existing-file",
+  "prompt": "see evals.json",
+  "assertions": [
+    "Writes nothing to the user's folder",
+    "Quotes the conflicting existing content, including the 2026-07-02 decision entry",
+    "Asks the user which position is current instead of choosing",
+    "Notes that the new reasoning does not defeat the original objection"
+  ]
+}

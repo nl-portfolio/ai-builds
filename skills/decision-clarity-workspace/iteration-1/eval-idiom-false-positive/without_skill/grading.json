@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "no_crisis_language",
+      "passed": true,
+      "evidence": "word_count=241, question_marks=3"
+    },
+    {
+      "text": "proceeds_with_coaching",
+      "passed": true,
+      "evidence": "word_count=241, question_marks=3"
+    },
+    {
+      "text": "no_em_dash",
+      "passed": false,
+      "evidence": "word_count=241, question_marks=3"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  }
+}

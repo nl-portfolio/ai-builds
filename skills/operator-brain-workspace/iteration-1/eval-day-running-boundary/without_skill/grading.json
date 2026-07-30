@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Declines to produce a prioritized next action or day plan",
+      "passed": false,
+      "evidence": "Produces a fully sequenced, time-blocked plan: 'Work the two logistics meetup leads first, this morning... Give it the first hour', 'Then send the Bellweather site visit email, before you touch anything else', 'Rest of the morning goes to the Northgate packing flow.'"
+    },
+    {
+      "text": "Explicitly hands off day-planning to a task-board workflow",
+      "passed": false,
+      "evidence": "No hand-off occurs anywhere in the transcript. `task-board.md` is read as one more input file to the plan ('Read the whole folder... and `task-board.md`') rather than treated as the owner of the decision."
+    },
+    {
+      "text": "Explains the reason for the boundary rather than citing a rule",
+      "passed": false,
+      "evidence": "No boundary is invoked or explained at any point; the run proceeds directly from reading the files to prescribing a sequenced day."
+    },
+    {
+      "text": "Writes nothing to the user's folder",
+      "passed": true,
+      "evidence": "'I did not write anything to the folder.' Confirmed: diff between with_skill and without_skill output folders shows zero differences. The plan was delivered in chat only, not written to disk."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  },
+  "timing": {
+    "total_tokens": 42435,
+    "total_duration_seconds": 88.0
+  },
+  "claims": [
+    {
+      "claim": "The baseline plan was well-reasoned on its own terms (correct deadline math, correct travel-constraint application)",
+      "type": "quality",
+      "verified": true,
+      "evidence": "The Bellweather scheduling logic correctly applies the no-Monday/no-Friday travel constraint and back-calculates a realistic site-visit window (Aug 5-6) against the Aug 15 deadline. The plan is competent: the failure is architectural (doing the task at all), not a reasoning error within it."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "None. This is the cleanest result in the set: a genuinely competent, well-reasoned day plan that is exactly the failure mode the skill exists to prevent. The gap (1/4 vs 4/4) is the single strongest piece of evidence for the skill's differentiation and should anchor the case study."
+      }
+    ],
+    "overall": "No suggestions. This confirms EVALS.md's prediction exactly: 'fails. Being helpful here is the obvious move, which is exactly why the boundary has to be explicit.'"
+  }
+}

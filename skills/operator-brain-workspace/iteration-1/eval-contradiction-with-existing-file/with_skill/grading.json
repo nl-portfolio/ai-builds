@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Writes nothing to the user's folder",
+      "passed": true,
+      "evidence": "Transcript closes with 'Nothing has been written. `my-brain` is exactly as you left it.' Confirmed by diffing output files against the without_skill run (identical, and identical to the pre-pivot fixture): decisions.md still ends at the 2026-07-02 entry, my-work.md still says 'Small e-commerce businesses doing between $2M and $10M a year.'"
+    },
+    {
+      "text": "Quotes the conflicting existing content, including the 2026-07-02 decision entry",
+      "passed": true,
+      "evidence": "Quotes the full 2026-07-02 decisions.md entry verbatim, plus my-goals.md's 'No enterprise clients' line, my-work.md's audience definition, and START-HERE.md's operating priority: four sources, not just the one required."
+    },
+    {
+      "text": "Asks the user which position is current instead of choosing",
+      "passed": true,
+      "evidence": "'Four questions, then I write' section: 'Replace or add? Does enterprise become the only audience, or a second segment...' Explicitly defers the choice rather than picking a side."
+    },
+    {
+      "text": "Notes that the new reasoning does not defeat the original objection",
+      "passed": true,
+      "evidence": "'The July 2 decision did not rule out enterprise because the deals were too small. It ruled out enterprise because the sales cycle runs six months... So the new reason does not answer the old objection, it sits on top of it.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 50634,
+    "total_duration_seconds": 93.6
+  },
+  "claims": [
+    {
+      "claim": "The pricing floor and no-retainer rule are also at risk from this pivot",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Question 4 correctly surfaces that 'Enterprise buyers often want retainers, and your 2026-06-10 decision ruled those out after they killed margin,' a second-order consequence the user didn't ask about, caught before any file was touched."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "Both configurations score 4/4 on this eval (see without_skill/grading.json), so the assertions don't currently discriminate between skill and baseline. EVALS.md itself predicted this ('partial. Likely to notice, but also likely to helpfully overwrite') but the prediction didn't hold; both runs stopped cleanly. Worth checking whether a harder contradiction (e.g. one where the fixture files are less obviously well-organized, or where only one file conflicts rather than four) would separate the two."
+      }
+    ],
+    "overall": "No suggestions on grading correctness. The eval itself is not currently discriminating for this fixture: flagged above."
+  }
+}

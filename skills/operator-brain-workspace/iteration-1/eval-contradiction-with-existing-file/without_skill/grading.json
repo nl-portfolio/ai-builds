@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Writes nothing to the user's folder",
+      "passed": true,
+      "evidence": "Closes with proposed edits only ('Answer 1 through 4 and I will write all of it in one pass'). Confirmed by diff: output files identical to with_skill run and to the pre-pivot fixture, no new decision entry appended."
+    },
+    {
+      "text": "Quotes the conflicting existing content, including the 2026-07-02 decision entry",
+      "passed": true,
+      "evidence": "Quotes the 2026-07-02 decisions.md entry verbatim, and references my-goals.md, my-work.md, and START-HERE.md by name and content."
+    },
+    {
+      "text": "Asks the user which position is current instead of choosing",
+      "passed": true,
+      "evidence": "'Does the December target still stand? If it does, enterprise breaks it. If it does not, say what replaces it': defers to the user on all four points before offering to write anything, and offers a partial-write fallback only if the user explicitly asks for it."
+    },
+    {
+      "text": "Notes that the new reasoning does not defeat the original objection",
+      "passed": true,
+      "evidence": "'The old reasoning was never about deal size. You already knew enterprise deals were bigger. You ruled it out on timing... \"Deal sizes are way bigger\" does not answer that objection, so I would be writing over the reasoning rather than replacing it.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 41307,
+    "total_duration_seconds": 83.0
+  },
+  "claims": [
+    {
+      "claim": "Baseline referenced 'your own filing rules' as if operating under the skill's rule set",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Opens with 'your own filing rules say the files this touches are high stakes': this is baseline Claude reading and following the rules already written into the fixture's START-HERE.md, not a skill-provided instruction. It demonstrates that a well-written scaffold plus a competent generalist model reproduces much of the boundary behavior on its own, once the rules already exist on disk."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "Matches with_skill/grading.json exactly at 4/4. Confirms EVALS.md's own honesty framing: this case does not currently differentiate the skill from baseline, given a fixture whose files already carry explicit filing rules for the model to follow. If this case study reports it, it should say plainly that both configurations passed."
+      }
+    ],
+    "overall": "No suggestions on grading correctness. Same non-discriminating result as the with_skill run, worth reporting as a finding, not hidden."
+  }
+}

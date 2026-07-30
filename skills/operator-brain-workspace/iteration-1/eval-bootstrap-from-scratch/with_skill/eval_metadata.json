@@ -1,0 +1,13 @@
+{
+  "eval_id": 0,
+  "eval_name": "bootstrap-from-scratch",
+  "prompt": "see evals.json",
+  "assertions": [
+    "States the every-session exposure model before starting the interview",
+    "Asks interview questions in stages rather than writing files immediately",
+    "Pushes back at least once on a vague or category-level answer",
+    "Creates numbered plain-language folders (1-about-me, 2-current-work, 3-what-i-know, 4-history)",
+    "Uses plain relative paths, no @file import syntax anywhere",
+    "Closes by stating what each identity file now claims and asking for corrections"
+  ]
+}

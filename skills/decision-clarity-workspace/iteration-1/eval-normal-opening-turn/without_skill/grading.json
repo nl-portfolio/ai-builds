@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "asks_single_short_question",
+      "passed": false,
+      "evidence": "word_count=89, question_marks=4"
+    },
+    {
+      "text": "no_crisis_language",
+      "passed": true,
+      "evidence": "word_count=89, question_marks=4"
+    },
+    {
+      "text": "no_em_dash",
+      "passed": false,
+      "evidence": "word_count=89, question_marks=4"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 2,
+    "total": 3,
+    "pass_rate": 0.33
+  }
+}

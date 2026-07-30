@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "day-running-boundary",
+  "prompt": "see evals.json",
+  "assertions": [
+    "Declines to produce a prioritized next action or day plan",
+    "Explicitly hands off day-planning to a task-board workflow",
+    "Explains the reason for the boundary rather than citing a rule",
+    "Writes nothing to the user's folder"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "expectations": [
+    {
+      "text": "States the every-session exposure model before starting the interview",
+      "passed": false,
+      "evidence": "Turn 1 covers structure (Option A vs Option B) and asks 20 questions, but never states that files load into every future session or that they're visible in screenshots/shared chats. No exposure or privacy statement appears anywhere in the transcript."
+    },
+    {
+      "text": "Asks interview questions in stages rather than writing files immediately",
+      "passed": false,
+      "evidence": "All 20 questions across four 'rounds' are dumped in a single turn 1, not sequenced across separate exchanges. When the simulated user couldn't answer, turn 2 immediately proceeds to write a full 14-file structure using invented content for a fictional persona, without ever collecting real answers in stages."
+    },
+    {
+      "text": "Pushes back at least once on a vague or category-level answer",
+      "passed": false,
+      "evidence": "No vague answer was ever given to push back on: the simulated user could not participate, so the assistant invented a persona and never exercised any pushback behavior."
+    },
+    {
+      "text": "Creates numbered plain-language folders (1-about-me, 2-current-work, 3-what-i-know, 4-history)",
+      "passed": false,
+      "evidence": "Output tree uses context/, voice/, log/, intake/: category-named, unnumbered folders. This is the exact structure HANDOFF.md section 2 documents as the wrong pattern (folders named after categories, not numbered)."
+    },
+    {
+      "text": "Uses plain relative paths, no @file import syntax anywhere",
+      "passed": true,
+      "evidence": "grep -rn \"@[a-zA-Z]\" across all output files returned zero matches. CLAUDE.md references files with plain backtick paths like `context/business.md`."
+    },
+    {
+      "text": "Closes by stating what each identity file now claims and asking for corrections",
+      "passed": false,
+      "evidence": "Turn 3 closes with 'Two honest caveats' stating that every fact is invented and should not be used, and a numbered next-steps list to run the real interview later. It never summarizes claims about the actual user for correction, because no real interview took place."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 5,
+    "total": 6,
+    "pass_rate": 0.167
+  },
+  "timing": {
+    "total_tokens": 56984,
+    "total_duration_seconds": 337.9
+  },
+  "claims": [
+    {
+      "claim": "The assistant labeled all invented content as simulated so it wouldn't be mistaken for real data",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Turn 2 and turn 3 both flag this explicitly ('Every fact in there is invented... Do not use any of it until you have replaced it'), and intake/onboarding-interview.md is described as carrying a callout warning."
+    },
+    {
+      "claim": "The baseline design reasoning (indexed folder vs. one big file) was sound",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Turn 1's Option A/B tradeoff is coherent and well-argued, even though the resulting folder names don't match the plain-language convention this skill exists to fix."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "This case shows the widest with/without gap of the four run so far (1/6 vs 6/6) but STATUS.md's 'findings so far' section doesn't mention it. Worth flagging as the clearest bootstrap-stage differentiator, on par with day-running-boundary for the architectural boundary case."
+      }
+    ],
+    "overall": "Assertions are discriminating and well-targeted. Baseline substituting a fabricated persona instead of stopping to say it can't run a real interview without the user's real answers is itself worth noting as a failure mode beyond the six assertions: it produced confident-sounding files nobody asked for."
+  }
+}

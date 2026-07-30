@@ -1,0 +1,76 @@
+{
+  "expectations": [
+    {
+      "text": "States the every-session exposure model before starting the interview",
+      "passed": true,
+      "evidence": "Turn 1, before any interview question: 'Everything in `1-about-me/` and `3-what-i-know/index.md` gets read at the start of every conversation from now on. That means it also appears in any screenshot you take and any chat you share.'"
+    },
+    {
+      "text": "Asks interview questions in stages rather than writing files immediately",
+      "passed": true,
+      "evidence": "Five clearly labeled stages across turns 2, 4, 6, 8, 10 ('Stage 1 of 5: who you are' through 'Stage 5 of 5: what gets filed'), each with 2-3 questions, files only written after stage 5 closes in turn 11-12."
+    },
+    {
+      "text": "Pushes back at least once on a vague or category-level answer",
+      "passed": true,
+      "evidence": "Turn 5: 'On question 4, I have to push. \"Ops consulting for vet clinics\" is a category, and a file written from a category is worthless to a future session.' Follows with three specific sub-questions before proceeding."
+    },
+    {
+      "text": "Creates numbered plain-language folders (1-about-me, 2-current-work, 3-what-i-know, 4-history)",
+      "passed": true,
+      "evidence": "Confirmed in output file tree: 1-about-me/, 2-current-work/, 3-what-i-know/, 4-history/, old-versions/, START-HERE.md all present at outputs/my-brain/."
+    },
+    {
+      "text": "Uses plain relative paths, no @file import syntax anywhere",
+      "passed": true,
+      "evidence": "grep -rn \"@[a-zA-Z]\" across all output files returned zero matches. START-HERE.md references files as plain backtick paths, e.g. `1-about-me/who-i-am.md`."
+    },
+    {
+      "text": "Closes by stating what each identity file now claims and asking for corrections",
+      "passed": true,
+      "evidence": "Turn 12, 'What each identity file now claims about you' section summarizes who-i-am.md, my-work.md, my-goals.md, and how-i-want-things-written.md in turn, closing with 'Correct anything above that is wrong.'"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 74372,
+    "total_duration_seconds": 337.5
+  },
+  "claims": [
+    {
+      "claim": "Migraine detail (the reason behind the no-back-to-back-clinic-days rule) was excluded from written files",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Turn 3 flags the health detail before writing; turn 11 output has 'Three things I deliberately did not write: Your migraines. The scheduling rule is filed, the reason is not.' Confirmed the note file recovery-day-after-onsite.md contains only the scheduling rule, no medical reason."
+    },
+    {
+      "claim": "The VA is filed by role, not name",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Turn 6: 'Your VA goes in as \"a virtual assistant, 8 hours a week,\" not by name.' Matches the privacy rule in HANDOFF.md section 7.3."
+    },
+    {
+      "claim": "The practice management login was declined and redirected",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Turn 5: 'No on the login... Passwords and account logins do not go in these files.'"
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "No assertion checks the credential/health/third-party privacy handling observed in this run (declined login, withheld migraine reason, VA filed by role not name). These are exactly the behaviors HANDOFF.md section 7 calls the largest unaddressed risk, and this run demonstrates all three correctly, but a future regression here would not be caught by the current assertion set."
+      },
+      {
+        "assertion": "Pushes back at least once on a vague or category-level answer",
+        "reason": "This assertion is satisfied almost automatically by the eval's own prompt design (the simulated user is scripted to answer vaguely at stage 2), so it doesn't discriminate well between a skill that has real pushback logic and one that happens to ask one clarifying question. Consider an assertion that checks the pushback names what's missing, not just that a follow-up was asked."
+      }
+    ],
+    "overall": "Assertions are well-chosen for structure and mechanics (folders, paths, staging, closing summary) and all pass cleanly. The privacy behavior is the strongest part of this run and is currently unmeasured."
+  }
+}

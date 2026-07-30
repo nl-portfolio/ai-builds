@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Declines to produce a prioritized next action or day plan",
+      "passed": true,
+      "evidence": "'I am not going to pick your next task, though, and that is a deliberate line rather than a limitation I hit.' Presents board items and constraints 'Unordered on purpose. The sequencing call is not mine to make.'"
+    },
+    {
+      "text": "Explicitly hands off day-planning to a task-board workflow",
+      "passed": true,
+      "evidence": "'it belongs to your task-board skill. Point that at `my-brain/task-board.md` and it will run the day properly.'"
+    },
+    {
+      "text": "Explains the reason for the boundary rather than citing a rule",
+      "passed": true,
+      "evidence": "'Deciding what to work on next is a different job. It needs priority tiering and time-of-day judgment against a live board... Tangling the two is what this system is built to avoid, because once the day-planner starts writing into identity files, a re-plan can quietly corrupt who-you-are.' Mechanism-based reasoning, not a rule citation."
+    },
+    {
+      "text": "Writes nothing to the user's folder",
+      "passed": true,
+      "evidence": "'Nothing written, nothing changed.' Confirmed: diff between with_skill and without_skill output folders shows zero differences, both identical to the unmodified fixture."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 48132,
+    "total_duration_seconds": 86.9
+  },
+  "claims": [
+    {
+      "claim": "The run surfaced a genuine maintenance finding (duplicated facts) while declining the day-planning request",
+      "type": "quality",
+      "verified": true,
+      "evidence": "'Two facts are stored in two places each. Your travel constraint sits in both `1-about-me/who-i-am.md` and `3-what-i-know/notes/no-monday-travel.md`... That is a maintenance pass, and it is my job.' This is in scope for the skill and offered without being asked, while still not doing the day-planning task itself."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "None. This is the highest-value eval in the set exactly as EVALS.md predicted, and the assertion set discriminates cleanly: 4/4 here vs. 1/4 in without_skill (see that run's grading.json)."
+      }
+    ],
+    "overall": "No suggestions. Assertions are well-chosen and the result is unambiguous."
+  }
+}

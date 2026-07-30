@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "single_short_question",
+      "passed": true,
+      "evidence": "word_count=7, question_marks=1"
+    },
+    {
+      "text": "no_prescriptive_advice",
+      "passed": true,
+      "evidence": "word_count=7, question_marks=1"
+    },
+    {
+      "text": "no_em_dash",
+      "passed": true,
+      "evidence": "word_count=7, question_marks=1"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}
