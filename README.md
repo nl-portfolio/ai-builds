@@ -29,6 +29,7 @@ one is fully designed and ready to build.
 | [Executive Assistant](case-studies/05-executive-assistant.md) | A task-tracking skill that runs off a single living board, so state survives past the end of any one conversation | Architecture (genericized skeleton; live task board redacted) |
 | [Decision Clarity](case-studies/06-decision-clarity.md) | A standalone decision-coaching skill, adapted from the Lead Magnet AI architecture into a general-purpose tool, tested against real user feedback and explicit safety scenarios | Full technical (skill code included) |
 | [Operator Brain Bootstrap](case-studies/07-operator-brain-bootstrap.md) | A public meta-skill that interviews a new user and builds their own persistent context system, adapted from the Operator Brain architecture, tested with a graded before-and-after benchmark | Full technical (skill code included) |
+| [Prompt-Instruction Evaluation](case-studies/09-prompt-instruction-evaluation.md) | A controlled A/B test of a standing prompt instruction, run with locked predictions, a 20-request corpus, and a result reported honestly including a grading gap found after the fact | Full technical (design, corpus, and results published) |
 
 The skill code lives in [`skills/`](skills/).
 
@@ -61,5 +62,9 @@ the live task board it reads is personal and stays private. The other four
 Bootstrap) expose nothing sensitive, so they are published in full, including
 the working code. Operator Brain Bootstrap is also the newest build here and
 has been through one round of graded testing; the benchmark in its case study
-reflects that round, not a finished product. If you want a live walkthrough
-of anything redacted here, reach out and I will screen-share it.
+reflects that round, not a finished product. Prompt-Instruction Evaluation
+(case study 09) is a different kind of build: the subject being tested is a
+prompt instruction, not a shipped product, and its design doc, corpus, and
+results are all published, including a grading-protocol gap found and
+disclosed after the fact rather than corrected quietly. If you want a live
+walkthrough of anything redacted here, reach out and I will screen-share it.

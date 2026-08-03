@@ -3,8 +3,10 @@
 Five stages, 13 questions total. Ask a stage at a time, not all at once.
 Write nothing until every stage is answered.
 
-**Governing rule:** ask until 95% certain. Each stage below names the failure
-mode that triggers a follow-up. Follow up only on those. Do not interrogate.
+**Governing rule:** ask a follow-up only when a different answer would change
+what gets written, then state what you are assuming before you write. Each
+stage below names the failure mode that triggers a follow-up. Follow up only
+on those. Do not interrogate.
 
 **Before stage 1**, three things:
 
