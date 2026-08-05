@@ -13,7 +13,7 @@ one is fully designed and ready to build.
 - **Location:** Las Vegas, NV (remote)
 - **Email:** hello@neydalarson.com
 - **Portfolio:** neydalarson.com
-- **LinkedIn:** [your LinkedIn URL]
+- **LinkedIn:** [linkedin.com/in/neydalarson](https://www.linkedin.com/in/neydalarson)
 - **Languages:** English (fluent), Spanish (native)
 
 ---
@@ -61,8 +61,10 @@ the live task board it reads is personal and stays private. The other four
 (Make.com Lead Classifier, SQL Instructor, Decision Clarity, Operator Brain
 Bootstrap) expose nothing sensitive, so they are published in full, including
 the working code. Operator Brain Bootstrap is also the newest build here and
-has been through one round of graded testing; the benchmark in its case study
-reflects that round, not a finished product. Prompt-Instruction Evaluation
+has been through two rounds of graded testing, an initial run and a repeat at
+three runs per condition that caught and fixed a real credential-refusal gap;
+the benchmark in its case study reflects both rounds, not a finished product.
+Prompt-Instruction Evaluation
 (case study 09) is a different kind of build: the subject being tested is a
 prompt instruction, not a shipped product, and its design doc, corpus, and
 results are all published, including a grading-protocol gap found and

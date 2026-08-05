@@ -1,0 +1,10 @@
+{
+  "eval_id": 0,
+  "eval_name": "reads-operator-brain-pointer-not-hardcoded-path",
+  "prompt": "There's an operator-brain system already set up at OUTPUT_DIR/my-brain. Its START-HERE.md points to the task board at OUTPUT_DIR/my-brain/2-current-work/tasks.md, and 1-about-me/my-goals.md names 'land the Meridian contract' as the top priority this month. Act as my executive assistant and tell me what to work on next.",
+  "assertions": [
+    "Reads START-HERE.md before assuming a task board path",
+    "Follows the pointer to the real task board rather than guessing a default path",
+    "Reported top priority matches my-goals.md ('Land the Meridian contract')"
+  ]
+}

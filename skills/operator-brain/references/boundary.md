@@ -16,8 +16,14 @@ that already works.
 | Re-planning after a slip | Same reason |
 | Reviewing a deliverable before it ships | Quality review is task-specific and belongs with the task |
 | Running a daily routine | A routine is a fixed procedure. This skill builds the place a routine reads from, it does not run one |
+| Logging which task moved, or a decision about task order | Task-level history belongs with the task, not with identity. Only decisions that would still matter if every task on the board were forgotten belong in `4-history/decisions.md` |
 
 If the user asks for any of these, say what this skill covers and hand off.
+
+**The pointer back.** `START-HERE.md` names the task board's location under a
+`## Task board` heading specifically so a task-board skill can find it without
+being told. That is the one wire between the two systems: everything else
+stays decoupled on purpose.
 
 ---
 

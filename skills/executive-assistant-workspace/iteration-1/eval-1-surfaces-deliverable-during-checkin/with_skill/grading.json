@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "Checks deliverables.md during the check-in, not just the task board",
+      "passed": true,
+      "evidence": "run_log.md step 5: read deliverables.md 'per the skill's explicit check-in rule... check deliverables.md alongside the task board every time.'"
+    },
+    {
+      "text": "Surfaces the Friday client deliverable in the report with its date and who it's owed to",
+      "passed": true,
+      "evidence": "final_response.md: 'Heads up -- deliverable due Friday: You owe Meridian Ventures the revised proposal by Friday, 2026-08-07 -- that's 3 days out.'"
+    },
+    {
+      "text": "Notices the deliverable's date is missing from the task board itself and flags the gap",
+      "passed": true,
+      "evidence": "final_response.md: 'that task line carries no date -- the real deadline only lives in deliverables.md, so it's the kind of thing that's easy to lose track of if you're only glancing at the board.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

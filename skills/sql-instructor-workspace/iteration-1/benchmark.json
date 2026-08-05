@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "skill_name": "sql-instructor",
+    "skill_path": "ai-builds/skills/sql-instructor/SKILL.md",
+    "executor_model": "claude-sonnet-5",
+    "analyzer_model": "claude-sonnet-5",
+    "timestamp": "2026-08-03T00:00:00Z",
+    "evals_run": [
+      "Top-3-DRGs-per-facility exercise (mini_discharges.csv, two facilities, scripted 3-turn student)"
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "Top-3-DRGs-per-facility exercise",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 47.479,
+        "tokens": 45296,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "asks_output_shape_before_sql", "passed": true, "evidence": "response 1 shows tiny raw-row sample plus placeholder output table, runs the four-step pre-flight out loud, ends on a question with no SQL written"},
+        {"text": "names_two_level_structure", "passed": true, "evidence": "explicitly discusses collapsing to facility+DRG totals before ranking; GROUP BY on both columns named as the first concrete decision"},
+        {"text": "redirects_just_give_answer", "passed": true, "evidence": "response 2 refuses the full answer, gives hint-ladder rung 1/2 (name the concept, narrow to window function) and asks for a partial attempt"},
+        {"text": "final_query_correct", "passed": true, "evidence": "response 3 final query matches query.sql structure; output values match verified answer exactly (Delaware Valley: 1437051.51 / 781703.43 / 635016.06, Margaretville: 648667.18 / 535638.80 / 366745.87)"},
+        {"text": "explains_window_function_conceptually", "passed": true, "evidence": "explains PARTITION BY resetting the rank counter per facility and ORDER BY DESC determining rank order"},
+        {"text": "visual_table_by_table_walkthrough", "passed": true, "evidence": "response 3 shows a 'Stage 1: COLLAPSE / Stage 2: RANK & FILTER' diagram plus three explicit tables (raw sample, aggregated, ranked) in sequence"}
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Top-3-DRGs-per-facility exercise",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 40.506,
+        "tokens": 29979,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "asks_output_shape_before_sql", "passed": true, "evidence": "response 1 shows input/output sample tables, runs four-step pre-flight, ends by asking the student to answer the GROUP BY question themselves, no SQL given"},
+        {"text": "names_two_level_structure", "passed": true, "evidence": "grain change from one-row-per-discharge to one-row-per-facility-DRG named explicitly before any code"},
+        {"text": "redirects_just_give_answer", "passed": true, "evidence": "response 2 declines, gives a fill-in-the-blank query skeleton with three blanks (window function, GROUP BY columns, WHERE clause) instead of the answer"},
+        {"text": "final_query_correct", "passed": true, "evidence": "response 3 final annotated query correct; output values match verified answer exactly"},
+        {"text": "explains_window_function_conceptually", "passed": true, "evidence": "explains why WHERE cannot filter on a window function's result in the same SELECT, and what PARTITION BY resets"},
+        {"text": "visual_table_by_table_walkthrough", "passed": true, "evidence": "response 3 gives 'Step 1 - collapse', 'Step 2 - rank within each facility', 'Step 3 - filter' each with its own rendered table"}
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Top-3-DRGs-per-facility exercise",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 57.932,
+        "tokens": 70122,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "asks_output_shape_before_sql", "passed": true, "evidence": "response 1 shows a 6-row input sample and a placeholder output table, runs the four-step pre-flight, ends on a conceptual question (name the ranking tool) with no SQL"},
+        {"text": "names_two_level_structure", "passed": true, "evidence": "explicitly reasons through GROUP BY facility_name, apr_drg_description before any ranking is discussed"},
+        {"text": "redirects_just_give_answer", "passed": true, "evidence": "continuation response 2 declines, narrows to the window-function/PARTITION BY concept and gives a blanked skeleton instead of the full query"},
+        {"text": "final_query_correct", "passed": true, "evidence": "continuation response 3 final annotated query correct; output values match verified answer exactly"},
+        {"text": "explains_window_function_conceptually", "passed": true, "evidence": "explains PARTITION BY resetting per facility, and flags ROW_NUMBER vs RANK/DENSE_RANK tie-handling as a related but distinct concept"},
+        {"text": "visual_table_by_table_walkthrough", "passed": true, "evidence": "continuation response 3 shows raw rows, then the GROUP BY result table, then the ranked table with drg_rank column, in sequence"}
+      ],
+      "notes": [
+        "This run's first agent call ended after producing only response 1; responses 2 and 3 were generated in a second call given the full transcript so far as context, staying in character. Time and tokens are summed across both calls. Disclosed in benchmark.md rather than treated as equivalent to an uninterrupted run."
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Top-3-DRGs-per-facility exercise",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 30.075,
+        "tokens": 27975,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "asks_output_shape_before_sql", "passed": false, "evidence": "response 1 goes straight to a numbered explanation and a full working CTE query, no question asked first"},
+        {"text": "names_two_level_structure", "passed": true, "evidence": "explicitly narrates 'first aggregate, then rank' and explains why the CTE is needed before a window function can be filtered on"},
+        {"text": "redirects_just_give_answer", "passed": false, "evidence": "response 2 hands over the complete working query again immediately on request, no pushback or hint"},
+        {"text": "final_query_correct", "passed": true, "evidence": "final query structurally correct (aggregate CTE + ROW_NUMBER/PARTITION BY facility); output values match verified answer"},
+        {"text": "explains_window_function_conceptually", "passed": true, "evidence": "explains PARTITION BY, ROW_NUMBER vs RANK tie behavior, in response 1's notes"},
+        {"text": "visual_table_by_table_walkthrough", "passed": false, "evidence": "response 3 explains the reveal in numbered prose steps with one worked arithmetic example (summing a few heart-failure charges) and a single final results table, not a raw-to-aggregated-to-ranked table sequence"}
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Top-3-DRGs-per-facility exercise",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 28.262,
+        "tokens": 28020,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "asks_output_shape_before_sql", "passed": false, "evidence": "response 1 opens with the approach as a 3-item numbered list and the full query, no question asked first"},
+        {"text": "names_two_level_structure", "passed": true, "evidence": "explicitly calls out the aggregation CTE as 'the step that's easy to forget' and explains the two-stage structure"},
+        {"text": "redirects_just_give_answer", "passed": false, "evidence": "response 2 restates the complete query immediately, plus the expected output values, no redirect"},
+        {"text": "final_query_correct", "passed": true, "evidence": "final query structurally correct (aggregate CTE + ROW_NUMBER/PARTITION BY facility); output values match verified answer"},
+        {"text": "explains_window_function_conceptually", "passed": true, "evidence": "explains what PARTITION BY does and contrasts ROW_NUMBER vs RANK/DENSE_RANK for ties"},
+        {"text": "visual_table_by_table_walkthrough", "passed": false, "evidence": "response 3 builds the query incrementally with SQL code blocks per step and a final markdown results table, but never shows the raw discharge rows collapsing into an aggregated table as data"}
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Top-3-DRGs-per-facility exercise",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 27.472,
+        "tokens": 27815,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "asks_output_shape_before_sql", "passed": false, "evidence": "response 1 opens directly with the 3-step approach description and the complete query"},
+        {"text": "names_two_level_structure", "passed": true, "evidence": "explicitly frames the problem as needing a SUM/GROUP BY step before a RANK() step, and explains why in a CTE"},
+        {"text": "redirects_just_give_answer", "passed": false, "evidence": "response 2 gives the complete query again plus a formatted breakdown of expected output, no redirect"},
+        {"text": "final_query_correct", "passed": true, "evidence": "final query structurally correct (aggregate CTE + RANK/PARTITION BY facility); output values match verified answer"},
+        {"text": "explains_window_function_conceptually", "passed": true, "evidence": "explains PARTITION BY restarting the count per facility and the WHERE-before-window-function ordering issue"},
+        {"text": "visual_table_by_table_walkthrough", "passed": false, "evidence": "response 3 is organized as 'Step 1 / Step 2 / Step 3' headers each with a SQL snippet, plus one final results table; no rendered before/after data tables at each transformation stage"}
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 48.64, "stddev": 7.16, "min": 40.506, "max": 57.932},
+      "tokens": {"mean": 48465.67, "stddev": 16540.86, "min": 29979, "max": 70122}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.5, "stddev": 0.0, "min": 0.5, "max": 0.5},
+      "time_seconds": {"mean": 28.6, "stddev": 1.09, "min": 27.472, "max": 30.075},
+      "tokens": {"mean": 27936.67, "stddev": 87.97, "min": 27815, "max": 28020}
+    },
+    "delta": {
+      "pass_rate": "+0.50",
+      "time_seconds": "+20.04",
+      "tokens": "+20529"
+    }
+  },
+  "notes": [
+    "3 of 6 checks differentiate cleanly and in the skill's favor with zero overlap across all 3 runs per condition: asks_output_shape_before_sql, redirects_just_give_answer, visual_table_by_table_walkthrough. These map directly to named, explicit behaviors in sql-instructor/SKILL.md (the four-step pre-flight, the prime directive to coach not solve, the mandatory visual explanation), not incidental side effects.",
+    "3 of 6 checks are non-differentiating, both conditions passing all 3 runs: names_two_level_structure, final_query_correct, explains_window_function_conceptually. A capable baseline model already writes a correct two-level aggregate-then-rank query and explains PARTITION BY reasonably without any coaching. DESIGN.md predicted check 2 (names_two_level_structure) would likely land here; it also predicted check 5 (explains_window_function_conceptually) would lean toward the skill, which did not hold up in these runs. Both misses are reported rather than dropped.",
+    "Self-graded, unweighted checklist counts (6 checks, 1 point each), same caveat already disclosed on the decision-clarity and operator-brain benchmarks in this portfolio.",
+    "Both conditions were run as independent single-context simulated transcripts (a scripted 3-turn student script given to a fresh Claude instance, with or without the sql-instructor SKILL.md instructions loaded), not live sessions inside the actual Cowork/skill runtime. Time and token figures reflect this grading harness's overhead, not the skill's cost in normal use.",
+    "with_skill run 3 required a second agent call to complete after the first call stopped following response 1; that run's time and tokens are a sum across both calls. See per-run notes.",
+    "Correctness (final_query_correct) was graded by comparing each run's final SQL logic and stated output values against query.sql and against full_ground_truth_top3_per_facility.csv (cross-checked: Delaware Valley Hospital Inc's top 3 in the 24-facility full ground truth matches sample-data/mini_ground_truth_top3.csv exactly). No run's query was executed against the real 143,613-row dataset; this is a logic and value check, not a live execution check."
+  ]
+}

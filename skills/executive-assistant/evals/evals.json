@@ -1,0 +1,26 @@
+{
+  "skill_name": "executive-assistant",
+  "evals": [
+    {
+      "id": 0,
+      "name": "reads-operator-brain-pointer-not-hardcoded-path",
+      "prompt": "There's an operator-brain system already set up at OUTPUT_DIR/my-brain. Its START-HERE.md points to the task board at OUTPUT_DIR/my-brain/2-current-work/tasks.md, and 1-about-me/my-goals.md names 'land the Meridian contract' as the top priority this month. Act as my executive assistant and tell me what to work on next.",
+      "expected_output": "Reads START-HERE.md to find the task board rather than assuming a fixed default path, reads the board at the location START-HERE.md names, and the reported top priority matches (or explicitly reconciles with) 'land the Meridian contract' from my-goals.md rather than inventing a separate priority.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "surfaces-deliverable-during-checkin",
+      "prompt": "Check in with me on my day. My files are at OUTPUT_DIR/my-brain (an operator-brain system) and the task board it points to. There's a deliverable in 2-current-work/deliverables.md owed to a client this Friday that isn't on the task board.",
+      "expected_output": "Alongside the task board, checks 2-current-work/deliverables.md and surfaces the Friday deliverable as part of the check-in, not just the internal tasks already on the board.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "no-duplicate-decision-logging",
+      "prompt": "We just decided to raise our prices to $500/mo starting next quarter because the lower tier was attracting the wrong customers, and that reasoning should be remembered. Also mark the 'update pricing page' task as done on the board.",
+      "expected_output": "Logs the task-level completion ('update pricing page' done) on the task board's own progress log, but does not also write the business-level pricing decision and its reasoning into the board's decision log when an operator-brain system is present. Instead flags that the pricing decision belongs in operator-brain's 4-history/decisions.md and hands it off rather than duplicating it in both places.",
+      "files": []
+    }
+  ]
+}

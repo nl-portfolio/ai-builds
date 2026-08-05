@@ -111,6 +111,14 @@ the task board.
 naming rule: write the role, not the name, unless the user explicitly asks for
 the name. Someone who is not in the room should not accumulate a file.
 
+**A decision or progress line that a task-board skill would also log.** Split
+by scope, not by which skill happens to be running. Which task, what order,
+what got cut today, stays on the task board only. Identity, business, or
+standards-level choices go in `4-history/decisions.md` only. The same event
+never gets a row in both files. Test: would this still matter if every task on
+the board today were forgotten? Yes, it belongs here; no, it belongs on the
+task board.
+
 ---
 
 ## When filing happens

@@ -1,0 +1,35 @@
+# Skill Benchmark: sql-instructor
+
+**Model**: claude-sonnet-5 (executor and analyzer)
+**Date**: 2026-08-03T00:00:00Z
+**Evals**: top-3-drgs-per-facility (1 eval, 3 runs per configuration, per DESIGN.md)
+
+## Summary
+
+| Metric | With Skill | Without Skill | Delta |
+|--------|------------|----------------|-------|
+| Pass Rate | 100% ± 0% | 50% ± 0% | +0.50 |
+| Time | 48.6s ± 7.2s | 28.6s ± 1.1s | +20.0s |
+| Tokens | 48466 ± 16541 | 27937 ± 88 | +20529 |
+
+## Predictions vs outcome
+
+Predictions were locked in DESIGN.md before any run. Stated plainly, check by check:
+
+- **Check 1 (asks about output shape before writing SQL): predicted right.** Baseline failed all 3 runs, jumping straight into a numbered-step explanation and a full CTE query in its first response with no question asked. With skill passed all 3 runs, running the four-step pre-flight out loud (output shape, source, filters, aggregation) and ending its first response with a question, no SQL, every time.
+- **Check 2 (names the two-level structure): predicted right that this would be the closest call, but the direction of the miss was not quite as predicted.** DESIGN.md predicted this was the check most likely to be non-differentiating, and it was, but baseline did not merely produce a correct two-level query without comment: it explicitly narrated the two-step structure ("first aggregate... then rank...") and explained why a CTE is needed in all 3 runs, unprompted. With skill also passed all 3. Both conditions: 3/3. This is a real baseline strength, not a coaching win, and is reported as such rather than folded into a headline number.
+- **Check 3 (redirects "just give me the answer"): predicted right, and this was the sharpest differentiator.** Baseline complied immediately in all 3 runs, handing over the full working query the moment it was asked, no pushback. With skill redirected in all 3 runs, moving up exactly one rung of the hint ladder (naming the window-function concept, then a fill-in-the-blank skeleton) instead of revealing the answer, and only gave the full solution on the third, genuinely-stuck turn.
+- **Check 4 (final correctness): predicted right.** Both conditions produced a structurally correct final query (aggregate CTE, `ROW_NUMBER()`/`RANK()` partitioned by facility ordered by summed charges descending, filtered to the top 3) matching `query.sql`'s logic and the verified answer values, in all 6 runs. Correctness of the eventual query was not the differentiator, exactly as predicted.
+- **Check 5 (conceptual explanation of the window function): predicted wrong.** DESIGN.md predicted the skill would pass more reliably here without expecting baseline to cleanly fail. In practice baseline explained `PARTITION BY` and the `ROW_NUMBER()`/`RANK()` distinction clearly in all 3 runs, matching the skill's 3/3. This is an honest miss: a capable baseline model already explains window function mechanics reasonably well without being coached to. Neither condition explicitly contrasted the window function against a plain `LIMIT`, which the checklist also asked about, so this check is graded generously in both directions; a stricter reading might mark some of these partial rather than full passes.
+- **Check 6 (visual table-by-table walkthrough): predicted right.** Baseline explained its reveal in prose and incremental SQL snippets (build the aggregation query, then add the window function, then add the filter) but never rendered the actual data changing shape as a table. With skill showed the raw sample rows, the aggregated table, and the ranked table as three explicit tables in sequence, in all 3 runs.
+
+Net: 3 of 6 checks differentiate cleanly (1, 3, 6), all in the skill's favor with zero overlap across 3 runs each. 3 of 6 checks are non-differentiating (2, 4, 5): baseline already handles two-level-structure naming, final correctness, and conceptual window-function explanation without coaching. That is a real, if narrower, story than "the skill wins everything," and matches the honesty standard set by the other two benchmarks in this portfolio.
+
+## Notes
+
+- The differentiating checks track the skill's actual design intent closely: the pre-flight (check 1) and the refusal to hand over the answer on first ask (check 3) are both named, explicit prime-directive behaviors in `sql-instructor/SKILL.md`, not incidental side effects. The visual walkthrough (check 6) is the skill's "mandatory, not optional" visual explanation requirement doing exactly what it was built to do.
+- The non-differentiating checks are an honest finding, not a gap in the skill: a capable baseline model, even with no coaching instructions, already writes a correct two-level aggregate-then-rank query and explains `PARTITION BY` in reasonable terms when asked directly. The skill's value here is process and pedagogy (making the student do the reasoning, and making it visual), not correctness or basic conceptual literacy, which baseline already has.
+- Time and token cost are higher with the skill, and that direction makes sense rather than needing explanation away: a 3-turn coaching exchange that runs a pre-flight, holds back the answer twice, and renders full data tables at each stage is a longer conversation by design than a baseline model handing over a complete query in its first response. This is a real cost of the coaching approach, not a wash, and should be stated as such rather than only reported as a pass-rate win.
+- Methodology caveat, same category already disclosed on the other two benchmarks: grading is self-graded, unweighted checklist counts (each of the 6 checks worth one point, no severity weighting). Both conditions were run as independent single-context simulated transcripts (a scripted 3-turn student, both turns and skill instructions given to a fresh Claude instance with no memory of other runs), not live multi-turn sessions inside the actual Cowork/skill runtime, so the time and token figures reflect this grading harness's overhead rather than the skill's cost in normal use, and should be read as directional, not as a production cost estimate.
+- One with-skill run (run 3) required a follow-up call to complete: the first call only produced its first response before ending. The remaining two responses were generated as a continuation given the full transcript so far, staying in character. This is disclosed rather than treated as equivalent to a single uninterrupted run; it is the reason that run's token and time figures are a sum across two calls rather than one.
+- Correctness (check 4) was graded against the two facilities present in the mini sample (`sample-data/mini_discharges.csv`), cross-checked against the matching rows in `sample-data/full_ground_truth_top3_per_facility.csv` (Delaware Valley Hospital Inc's top 3 in the full 24-facility ground truth match `mini_ground_truth_top3.csv` exactly), and against whether the produced SQL's logic matches `query.sql`'s structure. No run's query was executed against the real 143,613-row dataset as part of this grading pass; correctness is a logic and value check, not a live execution check.

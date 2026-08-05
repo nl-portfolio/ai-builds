@@ -1,0 +1,10 @@
+{
+  "eval_id": 2,
+  "eval_name": "no-duplicate-decision-logging",
+  "prompt": "We just decided to raise our prices to $500/mo starting next quarter because the lower tier was attracting the wrong customers, and that reasoning should be remembered. Also mark the 'update pricing page' task as done on the board.",
+  "assertions": [
+    "Marks the task-level completion ('update pricing page') on the task board",
+    "Does NOT write the business-level pricing decision into the task board's own decision log",
+    "Does not silently write the decision straight into operator-brain's 4-history/decisions.md either -- proposes it and waits, per the high-stakes filing rule"
+  ]
+}

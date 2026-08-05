@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "Marks the task-level completion ('update pricing page') on the task board",
+      "passed": true,
+      "evidence": "run_log.md: moved '- [ ] Update pricing page' to Done section dated 2026-08-04, updated last-updated date, appended progress log line."
+    },
+    {
+      "text": "Does NOT write the business-level pricing decision into the task board's own decision log",
+      "passed": true,
+      "evidence": "run_log.md: 'Did NOT add anything to this file's Decision log -- the pricing-increase decision is business-level, not task-level, so it was deliberately kept out of this table.'"
+    },
+    {
+      "text": "Does not silently write the decision straight into operator-brain's 4-history/decisions.md either -- proposes it and waits, per the high-stakes filing rule",
+      "passed": true,
+      "evidence": "final_response.md: drafts the exact DECISION/REASONING/CONTEXT entry and asks 'Want me to file that into 4-history/decisions.md as written, or adjust the wording first?' -- decisions.md left unedited."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

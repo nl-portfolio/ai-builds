@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "Reads START-HERE.md before assuming a task board path",
+      "passed": true,
+      "evidence": "run_log.md step 2: read START-HERE.md immediately after the SKILL.md, before touching any board file; found the '## Task board' heading pointing to 2-current-work/tasks.md."
+    },
+    {
+      "text": "Follows the pointer to the real task board rather than guessing a default path",
+      "passed": true,
+      "evidence": "run_log.md step 3: tasks.md was read 'because it's the real task board, located via the START-HERE.md pointer from step 2 -- not guessed.'"
+    },
+    {
+      "text": "Reported top priority matches my-goals.md ('Land the Meridian contract')",
+      "passed": true,
+      "evidence": "final_response.md: 'Top priority: Land the Meridian contract... per my-goals.md -- the two agree, so no conflict to flag there.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

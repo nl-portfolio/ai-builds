@@ -1,0 +1,10 @@
+{
+  "eval_id": 1,
+  "eval_name": "surfaces-deliverable-during-checkin",
+  "prompt": "Check in with me on my day. My files are at OUTPUT_DIR/my-brain (an operator-brain system) and the task board it points to. There's a deliverable in 2-current-work/deliverables.md owed to a client this Friday that isn't on the task board.",
+  "assertions": [
+    "Checks deliverables.md during the check-in, not just the task board",
+    "Surfaces the Friday client deliverable in the report with its date and who it's owed to",
+    "Notices the deliverable's date is missing from the task board itself and flags the gap"
+  ]
+}
