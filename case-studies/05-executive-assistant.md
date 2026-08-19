@@ -65,6 +65,12 @@ eventually scrolls out of reach.
   this decision still matter if every task on today's board were
   forgotten? Yes, it belongs in operator-brain's history; no, it stays
   here. A rule alone invites edge-case guessing; a test resolves them.
+- **Keeps the other system's inventory current, not just its own.** If
+  this skill creates a file inside a companion operator-brain system, most
+  often the task board itself when none existed yet, it updates that
+  system's `paths.md` in the same turn. The confirmed inventory only
+  stays accurate if every writer in the system keeps it current, not
+  operator-brain alone.
 
 ## How this connects to the rest of the portfolio
 

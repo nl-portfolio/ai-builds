@@ -58,15 +58,28 @@ collapse into doing each other's job.
   that once, up front, in one sentence, before asking a single question, and
   refuses credentials outright rather than writing them with a warning
   attached.
-- **A named, tested scope boundary.** The skill will not plan the user's day
-  or say what to work on next, even when asked directly. That line exists so
-  this skill and a task-planning skill never fight over the same job, and it
-  is the single most important behavior in the design.
+- **A named, tested scope boundary that checks before it declines.** The
+  skill will not plan the user's day or say what to work on next, even when
+  asked directly. Before declining, it checks the `## Task board` line in
+  `START-HERE.md`: a path recorded there means a real hand-off, not just a
+  refusal. Nothing recorded means it says plainly that this is not something
+  it does, names why in one line, and notes that a linked task tool gets
+  recorded once one exists, rather than implying a handoff that is not
+  there. That line exists so this skill and a task-planning skill never
+  fight over the same job, and it is the single most important behavior in
+  the design.
 - **Read immediately before every write.** The skill assumes it is not the
   only writer: the user edits files by hand, and a second conversation can be
   open at the same time. Append-only history is implemented as an actual
   append, never a full-file rewrite built from an earlier read, because that
   specific mistake deletes content silently, with no error.
+- **A confirmed inventory, checked before every write.** Bootstrap creates
+  `paths.md` alongside the rest of the scaffold: every folder and file, what
+  it holds, and the confirmed root the system lives under. Every write
+  checks the target against it first, and every write that creates,
+  renames, or moves anything updates it in the same step, not as a separate
+  action to remember later. A tool's default save location never silently
+  substitutes for a confirmed path.
 
 ## The benchmark
 
