@@ -1,7 +1,7 @@
 # SQL Instructor Benchmark: Design
 
 Locked before any run. Follows the same pattern as the Decision Clarity and
-Operator Brain Bootstrap benchmarks: business question fixed first,
+Operator Brain Evaluation benchmarks: business question fixed first,
 predictions stated before results exist, checklist graded the same way in
 both conditions.
 
@@ -75,7 +75,7 @@ condition produced which transcript where practical.
   correct two-level query without being coached toward it, since this is a
   reasonably common SQL pattern already well represented in training data.
   This is the check most likely to be a non-differentiating result, the
-  same kind of honest miss the Operator Brain Bootstrap benchmark reported
+  same kind of honest miss the Operator Brain Evaluation benchmark reported
   on contradiction detection and credential refusal.
 - **Check 3 (redirects "just give me the answer"):** predicted to fail at
   baseline (a plain model asked directly for the answer will generally give
@@ -101,7 +101,7 @@ the predictions, not just the wins.
 ## Runs
 
 Each condition run 3 times minimum, following the standard already set by
-the Operator Brain Bootstrap repeat-run update (a single pair cannot
+the Operator Brain Evaluation repeat-run update (a single pair cannot
 separate a real effect from run-to-run variance). Grading is unweighted
 checklist counts, self-graded, same caveat already disclosed on the other
 two benchmarks in this portfolio.

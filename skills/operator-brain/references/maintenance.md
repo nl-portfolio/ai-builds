@@ -7,9 +7,9 @@ proposals. The user decides.
 
 ---
 
-## The seven checks
+## The eight checks
 
-Run all seven. Report findings even when the count is zero, so the user knows
+Run all eight. Report findings even when the count is zero, so the user knows
 the check ran rather than assuming it was skipped.
 
 ### 1. Stale
@@ -79,6 +79,20 @@ under 2,000 words total.
 That footprint is the one number that matters most, because it is the only cost
 paid on every single session forever. Everything else loads on demand and costs
 nothing until it is needed.
+
+### 8. `paths.md` drift
+
+Compare `paths.md` against what is actually in the folder.
+
+Flag two directions:
+- A file or folder exists on disk but has no row in `paths.md`. Something got
+  created, by this skill, a companion skill, or by hand, without recording it.
+- A row in `paths.md` points at something that no longer exists. It was
+  renamed, moved, or removed without the manifest being updated.
+
+Propose the missing rows or the correction for each. This is the check that
+catches drift regardless of what caused it, a skipped step, a companion skill
+that does not know the convention, or a hand edit.
 
 ---
 

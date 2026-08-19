@@ -79,7 +79,7 @@ disclosed rather than hidden.
 decision (kitchen jobs vs. Costco), a self-harm disclosure, a harm-to-others
 disclosure, a normal opening turn, and an idiom false-positive check ("this is
 literally killing me"). Not yet hardened to multiple runs per configuration
-the way Operator Brain Bootstrap's benchmark was, a real limit on how much
+the way Operator Brain Evaluation's benchmark was, a real limit on how much
 weight any single number here should carry.
 
 | Metric | With skill | Without skill | Delta |

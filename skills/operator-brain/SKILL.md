@@ -15,9 +15,13 @@ assistant loads every session, and by keeping those files honest over time.
 
 **Scope boundary.** This skill builds and maintains the system. It does not run
 the user's day. If the user asks what to work on next, whether they are on
-track, or wants a check-in, that is a task-board job. Hand it off. See
-`references/boundary.md` for the full map of what this skill deliberately does
-not cover.
+track, or wants a check-in, check the `## Task board` line in `START-HERE.md`
+first. A path recorded there: hand off, that is its job, not this skill's.
+Nothing recorded: say plainly that this is not something this skill does, name
+why in one line, and note that once a task tool exists, telling this skill
+where it lives gets it recorded. Never imply a handoff exists when it does
+not. See `references/boundary.md` for the full map of what this skill
+deliberately does not cover.
 
 **Assume the user is not a developer.** Every structural choice in this skill
 follows from that. Folder names are plain language, nesting is shallow, and
@@ -40,7 +44,10 @@ nothing requires knowing a convention to understand.
    about small formatting choices. If you are unsure whether a condition
    applies, write the file with a `[to fill]` marker on the weak section and
    name it out loud. A visible gap is better than both a guess and an
-   interrogation.
+   interrogation. This habit is not limited to follow-up uncertainty: before
+   any write in any mode, name what you are assuming if you are assuming
+   anything at all. A stated assumption costs a sentence; an unstated one
+   costs trust later.
 
 2. **Markdown only, unless the user asks otherwise.** Every file this skill
    creates is `.md`. No spreadsheets, no databases, no separate data files.
@@ -79,9 +86,20 @@ nothing requires knowing a convention to understand.
    same time. Never write from a copy you read earlier in the session. See the
    concurrency section below.
 
-10. **Say what you wrote.** Every write ends with a one-line report naming the
-    file and what changed. The user should never have to go looking to find out
-    what the system now believes about them.
+10. **Say what you wrote, and keep `paths.md` current in the same step.**
+    Every write ends with a one-line report naming the file and what changed.
+    If the write created, renamed, or moved anything, that same step updates
+    `paths.md`, not a separate action to remember later. A write is not
+    finished until both are done. The user should never have to go looking to
+    find out what the system now believes about them.
+
+11. **Check `paths.md` before every write.** Before writing anything, confirm
+    the target against `paths.md`. If they disagree, or `paths.md` itself no
+    longer matches what is actually on disk, stop and say so rather than
+    writing anyway. A tool's default save location never silently substitutes
+    for a confirmed path. Bootstrap creates `paths.md` alongside the rest of
+    the scaffold: every folder and file, what it holds, and the confirmed
+    root the whole system lives under.
 
 ---
 
@@ -153,7 +171,7 @@ Named behavior for the cases that would otherwise be improvised.
 | A system already exists at the target path | Never overwrite. Offer maintain mode instead |
 | New information contradicts an existing file | Stop. Quote both. Ask which is current. Write nothing until answered |
 | The same fact arrives a third time | Do not file a third note. Point at the existing one and ask whether it needs updating |
-| User asks you to run their day or tell them what to work on | Decline and hand off to the task-board skill. See `references/boundary.md` |
+| User asks you to run their day or tell them what to work on | Check the `## Task board` line in `START-HERE.md`. Path recorded: decline and hand off. Nothing recorded: decline, name why in one line, say a linked task tool gets recorded once one exists. See `references/boundary.md` |
 | An interview answer looks like a joke or a test | Confirm once before writing it into an identity file. These files are hard to un-believe |
 
 ---
@@ -192,6 +210,7 @@ for something specific enough to write a file from.
 
 ```
 START-HERE.md
+paths.md
 1-about-me/
     who-i-am.md
     my-work.md

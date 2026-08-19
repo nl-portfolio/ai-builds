@@ -28,7 +28,7 @@ one is fully designed and ready to build.
 | [SQL Instructor](case-studies/04-sql-instructor.md) | A Socratic PostgreSQL coach that refuses to just hand over the answer: a fixed reasoning frame, an escalating hint ladder, and heavy visuals | Full technical (skill code included) |
 | [Executive Assistant](case-studies/05-executive-assistant.md) | A task-tracking skill that runs off a single living board, so state survives past the end of any one conversation | Architecture (genericized skeleton; live task board redacted) |
 | [Decision Clarity](case-studies/06-decision-clarity.md) | A standalone decision-coaching skill, adapted from the Lead Magnet AI architecture into a general-purpose tool, tested against real user feedback and explicit safety scenarios | Full technical (skill code included) |
-| [Operator Brain Bootstrap](case-studies/07-operator-brain-bootstrap.md) | A public meta-skill that interviews a new user and builds their own persistent context system, adapted from the Operator Brain architecture, tested with a graded before-and-after benchmark | Full technical (skill code included) |
+| [Operator Brain Evaluation](case-studies/07-operator-brain-evaluation.md) | A public meta-skill that interviews a new user and builds their own persistent context system, adapted from the Operator Brain architecture, tested with a graded before-and-after benchmark | Full technical (skill code included) |
 | [Prompt-Instruction Evaluation](case-studies/09-prompt-instruction-evaluation.md) | A controlled A/B test of a standing prompt instruction, run with locked predictions, a 20-request corpus, and a result reported honestly including a grading gap found after the fact | Full technical (design, corpus, and results published) |
 
 The skill code lives in [`skills/`](skills/).
@@ -59,8 +59,8 @@ itself, so it stays unpublished; the conversation design is complete and
 deployment is next. Executive Assistant's skeleton is published in full, but
 the live task board it reads is personal and stays private. The other four
 (Make.com Lead Classifier, SQL Instructor, Decision Clarity, Operator Brain
-Bootstrap) expose nothing sensitive, so they are published in full, including
-the working code. Operator Brain Bootstrap is also the newest build here and
+Evaluation) expose nothing sensitive, so they are published in full, including
+the working code. Operator Brain Evaluation is also the newest build here and
 has been through two rounds of graded testing, an initial run and a repeat at
 three runs per condition that caught and fixed a real credential-refusal gap;
 the benchmark in its case study reflects both rounds, not a finished product.

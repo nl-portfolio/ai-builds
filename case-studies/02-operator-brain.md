@@ -61,6 +61,17 @@ A structured, file-based system that loads on every session:
 - **Trigger-based routines.** Named triggers (for example a morning routine and
   an end-of-day check-in) run fixed procedures without being re-explained.
 
+## How this connects to the rest of the portfolio
+
+This system pairs with a separate task-tracking layer (see case study 05,
+Executive Assistant): this system holds identity, business context, and
+standards; the task layer holds what to work on today. The two stay
+deliberately separate, so replanning today's priorities can never corrupt
+who-I-am or what the business is. The same architecture, stripped of any
+business-specific content, generalizes into a public, installable skill
+(see case study 07, Operator Brain Evaluation), which runs the identical
+pattern for a stranger and benchmarks the result.
+
 ## What this demonstrates
 
 Systems-level AI building, not prompt-by-prompt use. The same competencies a

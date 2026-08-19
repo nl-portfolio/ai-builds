@@ -30,9 +30,12 @@ board.
 **Finding the board.** Do not assume a fixed path. If a `START-HERE.md` exists
 in a connected folder, it marks an operator-brain context system and names the
 board's real location under a `## Task board` heading: read that file first
-and follow the pointer. Only fall back to asking the user where the board
-lives if no `START-HERE.md` is found and no board location is already known
-from this conversation.
+and follow the pointer. Fall back to asking the user where the board lives if
+no `START-HERE.md` exists, or if one exists but its `## Task board` line is
+empty, and no board location is already known from this conversation. Either
+way, once the board's location is settled, if an operator-brain system is
+present, write that location back into its `## Task board` line so the next
+session finds it without being told again.
 
 ## Status conventions
 
@@ -67,14 +70,19 @@ note. Log progress, do not overwrite history.
 
 **Working alongside an operator-brain system.** If `START-HERE.md` and its
 linked files exist, they already hold identity, goals, standards, and external
-commitments. This skill reads them, it does not duplicate them. Two things to
-check on every read of the board:
+commitments. This skill reads them, it does not duplicate them. Three things
+to check on every read of the board:
 - **Deliverables.** If `2-current-work/deliverables.md` exists, check it
   alongside the task board every time. It holds work owed to other people with
   real dates; missing one of those is worse than missing an internal task.
 - **Goals.** Treat `1-about-me/my-goals.md` as the source for the current top
   priority. If the board's own goals section ever disagrees with it, say so
   and ask which is current rather than silently picking one.
+- **`paths.md`.** If this skill creates a file inside an operator-brain
+  system, most commonly the task board itself, when none existed yet, update
+  that system's `paths.md` in the same turn. The confirmed inventory only
+  stays accurate if every writer in the system keeps it current, not
+  operator-brain alone.
 
 ## How to run a check-in
 

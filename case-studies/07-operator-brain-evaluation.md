@@ -1,11 +1,13 @@
-# Operator Brain Bootstrap
+# Operator Brain Evaluation
 
 A public, general-purpose Claude skill that builds and maintains a persistent
 context system for anyone, so an AI assistant stops resetting every
 conversation. It is a meta-skill: it interviews a new user and produces their
 own starter files, rather than shipping any of my own content. Adapted from
 the Operator Brain architecture (see case study 02), the same move case study
-06 made on case study 01.
+06 made on case study 01. This case study is the evaluation record: nine
+written predictions, four run so far, each graded against a checklist set
+before any result existed.
 
 **Detail level:** full technical. Skill code in
 [`../skills/operator-brain/`](../skills/operator-brain/), benchmark data in

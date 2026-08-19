@@ -19,6 +19,10 @@ that already works.
 | Logging which task moved, or a decision about task order | Task-level history belongs with the task, not with identity. Only decisions that would still matter if every task on the board were forgotten belong in `4-history/decisions.md` |
 
 If the user asks for any of these, say what this skill covers and hand off.
+If no task-board skill is actually linked yet (the `## Task board` line in
+`START-HERE.md` is empty), say that plainly instead of implying one exists.
+Naming the gap honestly is part of holding this boundary, not a failure of
+it.
 
 **The pointer back.** `START-HERE.md` names the task board's location under a
 `## Task board` heading specifically so a task-board skill can find it without

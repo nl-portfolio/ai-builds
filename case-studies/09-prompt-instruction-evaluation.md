@@ -88,5 +88,5 @@ is: writing a prediction before you have a result, naming what you didn't
 measure, and catching your own protocol drift instead of publishing past it.
 That's the same standard applied to two other builds on this site
 ([Decision Clarity](06-decision-clarity.md),
-[Operator Brain Bootstrap](07-operator-brain-bootstrap.md)), three instances
+[Operator Brain Evaluation](07-operator-brain-evaluation.md)), three instances
 of the same method, not one lucky number.

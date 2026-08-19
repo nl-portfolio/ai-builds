@@ -37,6 +37,11 @@ Write immediately. Close with one line naming the file and the change.
 | A task started, moved, or finished | task board | Status change |
 | A new task | task board | New item |
 
+If no task board is linked (the `## Task board` line in `START-HERE.md` is
+empty), these two rows have nowhere to file yet. Say so rather than filing
+nothing silently. Once a task tool is linked, routing to it resumes without
+being asked again.
+
 ---
 
 ## High stakes: propose, then wait

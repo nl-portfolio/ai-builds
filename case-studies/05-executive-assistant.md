@@ -33,12 +33,18 @@ eventually scrolls out of reach.
 
 1. **The skill triggers on natural cues** &mdash; "what's next," "where am I,"
    "keep me on track" &mdash; not only when it's explicitly named.
-2. **It reads the current board first** to get real state: what's pending, in
+2. **It finds the board without being told twice.** If a `START-HERE.md`
+   file exists in a connected folder, it marks a companion operator-brain
+   context system; the skill reads that file's `## Task board` line and
+   follows the pointer to the board's real location, writing the location
+   back if it was just discovered so the next session doesn't need to be
+   told again.
+3. **It reads the current board first** to get real state: what's pending, in
    progress, or done, before saying anything.
-3. **It updates status markers as tasks move**, and appends a dated log entry
+4. **It updates status markers as tasks move**, and appends a dated log entry
    for anything worth remembering later, rather than editing over the old
    note.
-4. **The published skeleton documents the structure and the operating
+5. **The published skeleton documents the structure and the operating
    rules**; the actual board content is personal and stays private.
 
 ## Design decisions worth noting
@@ -53,6 +59,22 @@ eventually scrolls out of reach.
 - **Trigger-based invocation.** It activates on natural phrasing instead of
   requiring the task board to be named directly, so picking the thread back
   up doesn't need a specific command remembered in advance.
+- **A test for where a decision belongs, not just a rule.** When a
+  companion operator-brain system is present, identity- and business-level
+  decisions and task-level decisions can look alike. The split test: would
+  this decision still matter if every task on today's board were
+  forgotten? Yes, it belongs in operator-brain's history; no, it stays
+  here. A rule alone invites edge-case guessing; a test resolves them.
+
+## How this connects to the rest of the portfolio
+
+This skill is built to run alongside a companion context-and-memory system
+(see case study 02, Operator Brain, and its public counterpart, case study
+07, Operator Brain Evaluation): that system holds identity, business
+context, and standards; this skill holds what to work on today and reads
+the other system's files rather than duplicating them. The `START-HERE.md`
+pointer above is the one wire between the two, kept deliberately thin so
+neither system can silently take over the other's job.
 
 ## What this demonstrates
 

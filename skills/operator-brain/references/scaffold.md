@@ -14,6 +14,7 @@ at the start of every session forever.
 
 ```
 START-HERE.md
+paths.md
 1-about-me/
     who-i-am.md
     my-work.md
@@ -28,6 +29,36 @@ START-HERE.md
     decisions.md
     progress.md
 old-versions/
+```
+
+---
+
+## `paths.md`
+
+Created at bootstrap, alongside `START-HERE.md`. Updated in the same turn as
+any create, rename, or move, not as an afterthought. Checked against the
+write target before every write (operating rule 11): a tool's default save
+location never silently substitutes for a confirmed path.
+
+```markdown
+# Paths
+
+The confirmed root this system lives under, and where everything is. Updated
+every time something is created, renamed, or moved. If this file and what is
+actually on disk disagree, say so before writing anything.
+
+**Root:** [confirmed folder path, set during bootstrap]
+
+## Files and folders
+
+| Path | Holds | Since |
+|---|---|---|
+| `START-HERE.md` | Entry point, operating priority, filing rules | [date] |
+| `1-about-me/` | Identity, work, goals, standards | [date] |
+| `2-current-work/deliverables.md` | Externally committed work | [date] |
+| `3-what-i-know/` | Durable facts, indexed | [date] |
+| `4-history/` | Decisions and progress, append-only | [date] |
+| `old-versions/` | Superseded material, never deleted | [date] |
 ```
 
 ---
