@@ -1,4 +1,4 @@
-# Neyda Larson — AI Builds
+# Neyda Larson: AI Builds
 
 I design and ship working AI systems: Claude agents, conversational products,
 and no-code and low-code automations that remove manual work. This repo is a
@@ -47,7 +47,7 @@ rules-based classifiers, no-code and low-code integration.
 
 **Web and delivery:** WordPress, Wix, documentation, requirements gathering.
 
-**Certifications:** Google Data Analytics (2024), Microsoft Data Analytics (2024).
+**Certifications:** Google Data Analytics (2024). Anthropic: AI Fluency: Framework & Foundations, Introduction to Agent Skills, Introduction to Subagents, Claude Platform 101, Introduction to Claude Cowork, Claude Code 101, Claude 101 (all 2026).
 
 ---
 
