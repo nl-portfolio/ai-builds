@@ -20,18 +20,24 @@ one is fully designed and ready to build.
 
 ## What is in here
 
+Eight published case studies, organized by project number (AI-01 through AI-09, with AI-08 reserved for career-coach and deliberately unpublished).
+
 | Build | What it is | Detail level |
 |---|---|---|
-| [Lead Magnet AI](case-studies/01-lead-magnet-ai.md) | A Claude conversational product that runs a 10-minute structured diagnostic and delivers a personalized insight in-session | Architecture and design (product IP redacted) |
-| [Operator Brain](case-studies/02-operator-brain.md) | A full Claude operator system with a memory index, rules, model routing, and documented workflows | Architecture (personal data redacted) |
-| [Make.com Lead Classifier](case-studies/03-make-lead-classifier.md) | A five-path lead-qualification automation (Tally, Make.com, MailerLite) with waterfall classification logic | Full technical |
-| [SQL Instructor](case-studies/04-sql-instructor.md) | A Socratic PostgreSQL coach that refuses to just hand over the answer: a fixed reasoning frame, an escalating hint ladder, and heavy visuals | Full technical (skill code included) |
-| [Executive Assistant](case-studies/05-executive-assistant.md) | A task-tracking skill that runs off a single living board, so state survives past the end of any one conversation | Architecture (genericized skeleton; live task board redacted) |
-| [Decision Clarity](case-studies/06-decision-clarity.md) | A standalone decision-coaching skill, adapted from the Lead Magnet AI architecture into a general-purpose tool, tested against real user feedback and explicit safety scenarios | Full technical (skill code included) |
-| [Operator Brain Evaluation](case-studies/07-operator-brain-evaluation.md) | A public meta-skill that interviews a new user and builds their own persistent context system, adapted from the Operator Brain architecture, tested with a graded before-and-after benchmark | Full technical (skill code included) |
-| [Prompt-Instruction Evaluation](case-studies/09-prompt-instruction-evaluation.md) | A controlled A/B test of a standing prompt instruction, run with locked predictions, a 20-request corpus, and a result reported honestly including a grading gap found after the fact | Full technical (design, corpus, and results published) |
+| [AI-01: Lead Magnet AI](AI-01-lead-magnet-ai/) | A Claude conversational product that runs a 10-minute structured diagnostic and delivers a personalized insight in-session | Architecture and design (product IP redacted) |
+| [AI-02: Operator Brain](AI-02-operator-brain/) | A full Claude operator system with a memory index, rules, model routing, and documented workflows | Architecture (personal data redacted) |
+| [AI-03: Make.com Lead Classifier](AI-03-make-lead-classifier/) | A five-path lead-qualification automation (Tally, Make.com, MailerLite) with waterfall classification logic | Full technical |
+| [AI-04: SQL Instructor](AI-04-sql-instructor/) | A Socratic PostgreSQL coach that refuses to just hand over the answer: a fixed reasoning frame, an escalating hint ladder, and heavy visuals | Full technical (skill code included) |
+| [AI-05: Executive Assistant](AI-05-executive-assistant/) | A task-tracking skill that runs off a single living board, so state survives past the end of any one conversation | Architecture (genericized skeleton; live task board redacted) |
+| [AI-06: Decision Clarity](AI-06-decision-clarity/) | A standalone decision-coaching skill, adapted from the Lead Magnet AI architecture into a general-purpose tool, tested against real user feedback and explicit safety scenarios | Full technical (skill code included) |
+| [AI-07: Operator Brain Evaluation](AI-07-operator-brain-evaluation/) | A public meta-skill that interviews a new user and builds their own persistent context system, adapted from the Operator Brain architecture, tested with a graded before-and-after benchmark | Full technical (skill code included) |
+| [AI-09: Prompt-Instruction Evaluation](AI-09-prompt-instruction-evaluation/) | A controlled A/B test of a standing prompt instruction, run with locked predictions, a 20-request corpus, and a result reported honestly including a grading gap found after the fact | Full technical (design, corpus, and results published) |
 
-The skill code lives in [`skills/`](skills/).
+**Reusable skills** live in [`skills/`](skills/) (canonical copies mirrored from Operator_Brain for distribution).
+
+**Unshipped builds** (specced but not started):
+- **AI-10: Retrieval Evaluation Harness** (20-25 hrs) — vector search, retrieval evaluation, and statistical hypothesis testing. Blocked on corpus specification.
+- **AI-11: Agent Verification Loop** (15-20 hrs) — multi-agent orchestration and verification. Depends on AI-10.
 
 ---
 
